@@ -1,0 +1,77 @@
+# Service -> visual metadata mapping for the reference-diagram pipeline.
+#
+# Each entry provides:
+#   abbr          - short badge text drawn on the node when no icon is available
+#   tier          - layout tier (drives column/band ordering; see style profile)
+#   color         - node fill colour
+#   icon          - OPTIONAL relative path under assets/icons/ to an official
+#                   Azure Architecture Icon SVG. Drop the licensed icon set into
+#                   assets/icons/ and point entries here to enable it.
+#   icon_diagrams - OPTIONAL relative path inside the ``diagrams`` pip package's
+#                   ``resources/`` directory (e.g. azure/compute/app-services.png).
+#                   Used automatically when the package is installed (e.g. in the
+#                   Docker image). Falls back to the badge when unavailable.
+
+defaults:
+  abbr: AZ
+  tier: app
+  color: "#0078D4"
+
+services:
+  # External / edge
+  User:        { abbr: USR,    tier: external, color: "#5C6670" }
+  Users:       { abbr: USR,    tier: external, color: "#5C6670" }
+  Internet:    { abbr: WWW,    tier: external, color: "#5C6670" }
+  OnPremises:  { abbr: ON-PREM, tier: external, color: "#5C6670" }
+
+  ApplicationGateway:    { abbr: AGW, tier: edge, color: "#0072C6", icon_diagrams: azure/network/application-gateway.png }
+  WebApplicationFirewall: { abbr: WAF, tier: edge, color: "#C44A1E", icon_diagrams: azure/network/firewall.png }
+  FrontDoor:             { abbr: AFD, tier: edge, color: "#0072C6", icon_diagrams: azure/network/front-doors.png }
+  LoadBalancer:          { abbr: LB,  tier: edge, color: "#0072C6", icon_diagrams: azure/network/load-balancers.png }
+
+  # Application / compute
+  AppService:    { abbr: APP, tier: app, color: "#0078D4", icon_diagrams: azure/compute/app-services.png }
+  AppServices:   { abbr: APP, tier: app, color: "#0078D4", icon_diagrams: azure/compute/app-services.png }
+  ContainerApps: { abbr: ACA, tier: app, color: "#0078D4", icon_diagrams: azure/compute/container-apps.png }
+  FunctionApps:  { abbr: FN,  tier: app, color: "#0078D4", icon_diagrams: azure/compute/function-apps.png }
+  AKS:           { abbr: AKS, tier: app, color: "#0078D4", icon_diagrams: azure/compute/kubernetes-services.png }
+  VirtualMachine: { abbr: VM, tier: app, color: "#0078D4", icon_diagrams: azure/compute/virtual-machine.png }
+
+  # AI / Foundry  (no direct icon in diagrams package; use cognitive-services as proxy)
+  FoundryAccount: { abbr: AI,    tier: ai, color: "#8661C5", icon_diagrams: azure/web/cognitive-services.png }
+  FoundryProject: { abbr: PROJ,  tier: ai, color: "#8661C5", icon_diagrams: azure/web/cognitive-services.png }
+  FoundryAgent:   { abbr: AGENT, tier: ai, color: "#8661C5", icon_diagrams: azure/web/cognitive-services.png }
+  OpenAI:         { abbr: AOAI,  tier: ai, color: "#8661C5", icon_diagrams: azure/web/cognitive-services.png }
+  AIServices:     { abbr: AI,    tier: ai, color: "#8661C5", icon_diagrams: azure/web/cognitive-services.png }
+
+  # Data
+  CosmosDB:       { abbr: COSMOS,  tier: data, color: "#0F8B8D", icon_diagrams: azure/database/cosmos-db.png }
+  SQLDatabase:    { abbr: SQL,     tier: data, color: "#0F8B8D", icon_diagrams: azure/database/sql-databases.png }
+  StorageAccount: { abbr: STG,     tier: data, color: "#0F8B8D", icon_diagrams: azure/storage/storage-accounts.png }
+  AISearch:       { abbr: SEARCH,  tier: data, color: "#0F8B8D", icon_diagrams: azure/web/cognitive-search.png }
+  SearchServices: { abbr: SEARCH,  tier: data, color: "#0F8B8D", icon_diagrams: azure/web/cognitive-search.png }
+  Redis:          { abbr: REDIS,   tier: data, color: "#0F8B8D", icon_diagrams: azure/database/cache-for-redis.png }
+
+  # Identity / security
+  KeyVault:        { abbr: KV,    tier: identity, color: "#C44A1E", icon_diagrams: azure/security/key-vaults.png }
+  ManagedIdentity: { abbr: MI,    tier: identity, color: "#C44A1E", icon_diagrams: azure/identity/managed-identities.png }
+  EntraID:         { abbr: ENTRA, tier: identity, color: "#C44A1E", icon_diagrams: azure/identity/active-directory.png }
+
+  # Network
+  AzureFirewall:   { abbr: FW,  tier: network, color: "#3A8E3A", icon_diagrams: azure/network/firewall.png }
+  Bastion:         { abbr: BAS, tier: network, color: "#3A8E3A", icon_diagrams: azure/network/virtual-network-gateways.png }
+  PrivateDNS:      { abbr: DNS, tier: network, color: "#3A8E3A", icon_diagrams: azure/network/dns-private-zones.png }
+  PrivateEndpoint: { abbr: PE,  tier: network, color: "#7A7A7A", icon_diagrams: azure/network/private-endpoint.png }
+  VPNGateway:      { abbr: VPN, tier: network, color: "#3A8E3A", icon_diagrams: azure/network/virtual-network-gateways.png }
+
+  # Platform / observability
+  LogAnalytics:      { abbr: LAW,    tier: platform, color: "#68217A", icon_diagrams: azure/monitor/log-analytics-workspaces.png }
+  AppInsights:       { abbr: AI-INS, tier: platform, color: "#68217A", icon_diagrams: azure/monitor/application-insights.png }
+  ContainerRegistry: { abbr: ACR,    tier: platform, color: "#68217A", icon_diagrams: azure/compute/container-registries.png }
+  Monitor:           { abbr: MON,    tier: platform, color: "#68217A", icon_diagrams: azure/monitor/monitor.png }
+
+  # Integration
+  ServiceBus: { abbr: SB,   tier: integration, color: "#B5509C", icon_diagrams: azure/integration/service-bus.png }
+  EventHub:   { abbr: EH,   tier: integration, color: "#B5509C", icon_diagrams: azure/analytics/event-hubs.png }
+  EventGrid:  { abbr: EG,   tier: integration, color: "#B5509C", icon_diagrams: azure/integration/event-grid-topics.png }
+  APIM:       { abbr: APIM, tier: integration, color: "#B5509C", icon_diagrams: azure/integration/api-management-services.png }

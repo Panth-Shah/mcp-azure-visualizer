@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Diagram output
+diagrams/
+*.png
+
+# Azure / azd
+.azure/
+*.env
+
+# Editor / OS
+.vscode/
+.cursor/
+.idea/
+.DS_Store
+Thumbs.db

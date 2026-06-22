@@ -1,0 +1,86 @@
+# Azure AI Foundry baseline -- auto-layout regression fixture.
+#
+# This mirrors the COMPONENTS of the Microsoft Foundry baseline reference
+# (App Gateway/WAF, zonal app tier, Foundry account/project/agent, data
+# services behind private endpoints, platform observability, numbered flow).
+# It is NOT a copy of the reference drawing: the layout engine computes all
+# positions. Use it to check that the generated SVG/VSDX expresses the same
+# visual language (tiered VNet, dashed subnets, PE nodes, typed connectors),
+# judged by rubric rather than pixel parity.
+
+title: Azure AI Foundry Baseline
+style_profile: caf-default
+
+external:
+  - { name: User, service: User }
+  - { name: Internet, service: Internet }
+
+resources:
+  - { name: Key Vault, service: KeyVault }
+  - { name: Cosmos DB, service: CosmosDB }
+  - { name: AI Search, service: AISearch }
+  - { name: Storage, service: StorageAccount }
+  - { name: Foundry Account, service: FoundryAccount }
+  - { name: Foundry Project, service: FoundryProject }
+  - { name: Container Registry, service: ContainerRegistry }
+  - { name: Log Analytics, service: LogAnalytics }
+  - { name: App Insights, service: AppInsights }
+
+vnet:
+  name: foundry-hub-vnet
+  subnets:
+    - name: Application Gateway subnet
+      nsg: true
+      resources:
+        - { name: Application Gateway, service: ApplicationGateway }
+        - { name: WAF, service: WebApplicationFirewall }
+
+    - name: Application subnet
+      nsg: true
+      resources:
+        - { name: App Service A, service: AppService }
+        - { name: App Service B, service: AppService }
+        - { name: App Service C, service: AppService }
+
+    - name: Foundry Agent integration subnet
+      nsg: true
+      resources:
+        - { name: Foundry Agent, service: FoundryAgent }
+
+    - name: Jumpbox subnet
+      nsg: true
+      resources:
+        - { name: Bastion, service: Bastion }
+        - { name: Azure Firewall, service: AzureFirewall }
+
+    - name: Private endpoint subnet
+      nsg: true
+      privateEndpoints:
+        - { service: KeyVault, target: Key Vault }
+        - { service: CosmosDB, target: Cosmos DB }
+        - { service: AISearch, target: AI Search }
+        - { service: StorageAccount, target: Storage }
+        - { service: FoundryAccount, target: Foundry Account }
+        - { service: ContainerRegistry, target: Container Registry }
+
+connections:
+  - { from: User, to: Application Gateway, style: solid, label: HTTPS }
+  - { from: Application Gateway, to: App Service A, style: solid }
+  - { from: Application Gateway, to: App Service B, style: solid }
+  - { from: Application Gateway, to: App Service C, style: solid }
+  - { from: App Service A, to: Foundry Account, via: Foundry Account PE, style: solid }
+  - { from: Foundry Account, to: Foundry Project, style: dashed }
+  - { from: Foundry Project, to: Foundry Agent, style: dashed }
+  - { from: App Service A, to: Key Vault, via: Key Vault PE, style: solid }
+  - { from: App Service A, to: Cosmos DB, via: Cosmos DB PE, style: solid }
+  - { from: Foundry Agent, to: AI Search, via: AI Search PE, style: solid }
+  - { from: Foundry Agent, to: Storage, via: Storage PE, style: dotted }
+
+annotations:
+  - { number: 1, target: Application Gateway, text: Ingress (WAF) }
+  - { number: 2, target: App Service A, text: Web tier }
+  - { number: 3, target: Foundry Account, text: Foundry }
+  - { number: 4, target: Foundry Agent, text: Agent }
+  - { number: 5, target: AI Search, text: Grounding }
+  - { number: 6, target: Cosmos DB, text: State }
+  - { number: 7, target: Key Vault, text: Secrets }

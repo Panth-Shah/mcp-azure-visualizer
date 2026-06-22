@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "azure-diagram-mcp"
+version = "0.1.0"
+description = "Remotely-hosted MCP server that renders Azure architecture diagrams from the Python diagrams DSL."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Azure Diagram MCP" }]
+keywords = ["mcp", "azure", "diagrams", "graphviz", "architecture"]
+dependencies = [
+    "mcp>=1.2.0",
+    "diagrams>=0.23.4",
+    "uvicorn>=0.30.0",
+    "starlette>=0.37.0",
+    "azure-storage-blob>=12.20.0",
+    "azure-identity>=1.17.0",
+    "pydantic>=2.6.0",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+# PNG export from SVG; needs system cairo libs (see Dockerfile).
+png = [
+    "cairosvg>=2.7.0",
+]
+# Windows-only, full-fidelity Visio COM rendering (VISIO_COM=1).
+visio = [
+    "pywin32>=306; platform_system == 'Windows'",
+]
+
+[project.scripts]
+azure-diagram-mcp = "azure_diagram_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.setuptools.package-data]
+"azure_diagram_mcp" = ["assets/*.yaml", "assets/style/*.yaml", "assets/icons/*.svg"]
